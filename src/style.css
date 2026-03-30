@@ -1,0 +1,9 @@
+.input.valid {
+  border: 2px solid lime;
+  color: greenyellow;
+}
+
+.input.invalid {
+  border: 2px solid red;
+  color: red;
+}

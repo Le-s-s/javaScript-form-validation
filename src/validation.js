@@ -1,24 +1,33 @@
-const validator = (function(){
-    const validCheck = function(element){
-
-        if(element.name === "email"){
-            email(element);
-        }
-        if(element.name === "zip"){
-            zip(element)
-        }    
-
+const validator = (function () {
+  const validCheck = function (element) {
+    if (element.name === "email") {
+      return email(element);
     }
-
-    const email = function(element){
-        alert(element.value)
-        return true
+    if (element.name === "zip") {
+      return zip(element);
     }
+    return false; // explicit fallback
+  };
 
-    const zip = function(element){
-        return false
+  const email = function (element) {
+    if (!element || typeof element.value !== "string") return false;
+
+    const regex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (regex.test(element.value)) {
+      return true;
     }
-    return {validCheck,email,zip};
+    return false;
+  };
+
+  const zip = function (element) {
+    if (!element || typeof element.value !== "string") return false;
+    const regex = /^[0-9]{5}(?:-[0-9]{4})?$/;
+    if (regex.test(element.value)) {
+      return true;
+    }
+    return false;
+  };
+  return { validCheck, email, zip };
 })();
 
 export default validator;
