@@ -10,23 +10,21 @@ const handler = (function(){
     }
 
     const checkValid = function(element){
-        const validity = validator.validCheck(element);
-        if (validity === true){
-            element.isValid
-            element.setAtrribute("valid","true");
-        }
+        const isValid = validator.validCheck(element);
+        element.classList.toggle("valid", isValid);
+        element.classList.toggle("invalid", !isValid);
     }
 
     const inputListener = function(){
         const inputs = document.querySelectorAll(".input")
         inputs.forEach(element => {
-            element.addEventListener('change', (event) => {
-                checkValid(element)
+            element.addEventListener('input', (event) => {
+            checkValid(event.target);
             });
         });
 
     }
-    return{createPage}
+    return{createPage,checkValid,inputListener}
 })();
 
 export default handler;
