@@ -20,9 +20,11 @@ const dom = (function () {
     const form = document.querySelector(".form");
     const email = document.createElement("input");
     email.type = "email";
+    email.setAttribute("novalidate", "true");
     email.placeholder = "bob@job.com";
     email.name = "email";
     email.classList.add("input");
+    email.id = "email"
     form.appendChild(email);
   };
 
@@ -32,7 +34,9 @@ const dom = (function () {
     zip.placeholder = "84232";
     zip.name = "zip";
     zip.type = "text";
+    zip.setAttribute("novalidate", "true");
     zip.classList.add("input");
+    zip.id = "zip"
     form.appendChild(zip);
   };
   const btnMaker = function (container) {
